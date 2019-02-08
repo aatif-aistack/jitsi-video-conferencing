@@ -18,23 +18,14 @@
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
 
+#import "JitsiMeetConferenceOptions.h"
 #import "JitsiMeetViewDelegate.h"
 
 @interface JitsiMeetView : UIView
 
-@property (class, copy, nonatomic, nullable) NSString *conferenceActivityType;
-
-@property (nonatomic) NSDictionary *colorScheme;
-
-@property (copy, nonatomic, nullable) NSURL *defaultURL;
-
 @property (nonatomic, nullable, weak) id<JitsiMeetViewDelegate> delegate;
 
-@property (nonatomic) BOOL pictureInPictureEnabled;
-
-@property (nonatomic) BOOL welcomePageEnabled;
-
-- (void)join:(NSDictionary * _Nullable)url;
+- (void)join:(JitsiMeetConferenceOptions *)options;
 - (void)leave;
 
 @end
